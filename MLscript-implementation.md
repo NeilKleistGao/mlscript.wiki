@@ -2,8 +2,9 @@
 # Driver project
 
  - [X] Basic infrastructure & diff-tests
- - [ ] Executable program in a main function – launch it once, it watches changes and recompiles automatically
- - [ ] NPM package 
+ - [X] Executable program in a main function – launch it once, it watches changes and recompiles automatically
+ - [X] NPM package 
+ - [ ] Fix other problems
 
 # New-definitions
 
