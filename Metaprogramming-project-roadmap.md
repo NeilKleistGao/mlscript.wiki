@@ -2,8 +2,63 @@
 # Review of related work
 
 ## Squid
+### Statically-Typed Code Manipulation with Analytic Quasiquotes
+#### Gaps
+Analytic quasiquotes(Lisp): inspect the code but not safe
 
-TODO
+Statically-Typed Quasiquotes(MetaML): safe but can not inspect code
+
+Other problems in Scala Reflection Quasiquotes:
+- Lack of hygiene
+- No propagation of internal typing: information will be erased after transformed
+- Lack of normalization of syntactic details
+
+#### Contributions
+- Combine analytic quasiquotes and statically-typed quasiquotes: allow code inspection, and also type safe
+- Scope safe and hygiene(not fully)
+- `rewrite`: apply a code transformation to each sub-terms
+- Types carried by manipulation functions
+
+### Improved Safety and Expressivity for Analytic Metaprogramming
+#### Gaps
+Several problems in Squid:
+- Not all evaluated code is well-scoped
+- Higher-order patterns variables prevent code inspection: can not inspect a function body because it is strictly-lexically scoped
+
+#### Contributions
+Multi-stage calculus $\lambda^{\{\}}$:
+- Prepend a '?' to the names of these free variables
+- Add context requirements into the `Code` type(i.e., the names and types of free variables).
+  - Allow to inspect code freely(e.g., can inspect a function body without dummy variable)
+  - When there is any context requirement, reject the interpretation/compilation
+
+### Hygienic Scope Polymorphism
+#### Gaps
+Hygiene in this chapter: the absence of shadowing between identifiers in the generated programs.
+The calculus $\lambda^{\{\}}$ lacks this property in scope-polymorphic functions:
+```scala
+def optimize[T, C](pgrm: Code[T, C]): Code[T, C] = pgrm rewrite ...
+```
+
+We don't know if the generated code can shadow variables in `C`.
+
+The context disjointness is too restrictive and limits scope-polymorphic functions.
+
+#### Contributions
+Multi-stage calculus $\lambda^{[\alpha]}$:
+- Use a first-class representation of bindings.
+- The calculus is sound, scope-safe and hygienic in scope-polymorphic functions.
+
+
+### Multi-Stage Programming in the Large with Staged Classes
+#### Gaps
+The MSP is limited to generating expressions,
+and has lacked principled facilities for generating modular programs and data structures.
+
+#### Contributions
+Staged Classes:
+- Enable the manipulation of OOP class definitions
+- Generated code is well-typed and well-scoped
 
 ## Terra
 ### Terra: A Multi-Stage Language for High-Performance Computing
