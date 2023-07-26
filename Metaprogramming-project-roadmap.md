@@ -109,3 +109,29 @@ To look into, and see how we would incorporate this in MLscript with static type
  - [Deep Fusion for Efficient Nested Recursive Computations](https://dl.acm.org/doi/abs/10.1145/3564719.3568698)
 
 
+### Functional collection programming with semi-ring dictionaries
+https://dl.acm.org/doi/abs/10.1145/3527333
+
+#### Gaps
+Some data analysis research requires to use multiple languages to perform integrative tasks, 
+including SQL-flavoured query languages and machine learning frameworks.
+This is difficult for an analyst and can lead to performance costs.
+
+Existing LA/DB hybrid languages are declarative and can not be used as an IR, 
+and do not support nested data.
+
+#### Contributions
+SDQL:
+- Introduce semi-ring dictionaries. Based on semi-ring dictionaries, 
+SDQL can be used as an IR for data analysis.
+- Tighter integration of data science pipelines, good for LA/DB hybrid workloads.
+- Easier for loop optimizations.
+- Prove the type safety and correctness of optimizations.
+
+#### Notes
+- SDQL is already statically typed.
+- It reminds me of [another LA language paper](https://drops.dagstuhl.de/opus/volltexte/2019/10817/pdf/LIPIcs-ECOOP-2019-25.pdf).
+- TODO: How this paper handles nested objects might be helpful when we specialize nested classes in MLscript.
+- This paper focuses on a DSL and is not general enough.
+If we don't plan to build a DB/LA DSL in MLscript, this paper may not be as helpful as the next one.
+
