@@ -131,7 +131,7 @@ SDQL can be used as an IR for data analysis.
 #### Notes
 - SDQL is already statically typed.
 - It reminds me of [another LA language paper](https://drops.dagstuhl.de/opus/volltexte/2019/10817/pdf/LIPIcs-ECOOP-2019-25.pdf).
-- TODO: How this paper handles nested objects might be helpful when we specialize nested classes in MLscript.
+- It has some optimizations for nested dictionaries. But they are specified for SQL-like operations(e.g., join, aggregate).
 - This paper focuses on a DSL and is not general enough.
 If we don't plan to build a DB/LA DSL in MLscript, this paper may not be as helpful as the next one.
 
