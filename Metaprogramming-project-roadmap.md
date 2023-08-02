@@ -135,3 +135,71 @@ SDQL can be used as an IR for data analysis.
 - This paper focuses on a DSL and is not general enough.
 If we don't plan to build a DB/LA DSL in MLscript, this paper may not be as helpful as the next one.
 
+### Indexed Streams: A Formal Intermediate Representation for sFused Contraction Programs
+https://dl.acm.org/doi/pdf/10.1145/3591268
+
+TODO: Read details in this paper.
+
+#### Gaps
+- Prior compilers that generate fused code are complex and difficult to reason about.
+
+#### Contributions
+Indexed Streams:
+- It hides details of fusion and sparse data structures beneath a high-level expression language.
+
+#### Notes
+- See the message on discord.
+- TODO: check [etch](https://github.com/kovach/etch/).
+
+### Efficient Query Processing in Python Using Compilation
+https://dl.acm.org/doi/abs/10.1145/3555041.3589735
+
+#### Gaps
+Existing query optimizations are not well integrated in Python.
+
+#### Contributions
+An embedded framework for query in Python:
+- Integrate optimizations into Python
+- A pipeline: SQL -> Pandas -> SDQL -> C++
+  - A data scientist can still benefit from the debugging facilities and portability of Python
+  - Code can be optimized, thus having performance improvement
+
+#### Notes
+
+### Building a Compiled Query Engine in Python
+https://dl.acm.org/doi/abs/10.1145/3578360.3580264
+
+#### Gaps
+- Python is good for debugging, but the performance is poor.
+- Interoperation between Python and low-level code(i.e., C/C++ code) 
+can not benefit from global optimizations.
+- SQL has no debugging/prototype developping abilities.
+- Current compilation frameworks don't focus on data query, or don't support all queries.
+
+#### Contributions
+`SDQL.py`:
+- Based on semi-ring dictionaries and have good performance.
+- Embedded in Python so benefit from other Python advantages.
+- Support all essential query operators
+
+#### Notes
+- This paper basically is just an application of SDQL.
+- Even though Python is dynamically typed, the framework still has type inference for SDQL.
+- TODO: optimization strategies may be interesting.
+
+### Deep Fusion for Efficient Nested Recursive Computations
+https://dl.acm.org/doi/abs/10.1145/3564719.3568698
+
+#### Gaps
+Both vertical and horizontal fusion do not consider the case of intermediate 
+collections created in nested recursive computations(at different level of recursion).
+
+#### Contributions
+Deep fusion:
+- Improve the performance of nested recursive functions
+over a large class of collections.
+
+#### Notes
+- TODO: details of deep fusion can be very helpful.
+
+
