@@ -29,7 +29,7 @@ Several problems in Squid:
 Multi-stage calculus $\lambda^{\{\}}$:
 - Prepend a '?' to the names of these free variables
 - Add context requirements into the `Code` type(i.e., the names and types of free variables).
-  - Allow to inspect code freely(e.g., can inspect a function body without dummy variable)
+  - Allow to inspect code freely(e.g., can inspect a function body without dummy variable)\
   - When there is any context requirement, reject the interpretation/compilation
 
 ### Hygienic Scope Polymorphism
@@ -100,6 +100,7 @@ behaviours and in-memory representations before any instances of the object are 
 - Still lack static type checking in Lua
 - Optimizations across objects require rewrite-based systems
 
+
 ## Work by Amir S.
 
 To look into, and see how we would incorporate this in MLscript with static types:
@@ -107,7 +108,6 @@ To look into, and see how we would incorporate this in MLscript with static type
  - [Efficient Query Processing in Python Using Compilation](https://dl.acm.org/doi/abs/10.1145/3555041.3589735)
  - [Building a Compiled Query Engine in Python](https://dl.acm.org/doi/abs/10.1145/3578360.3580264)
  - [Deep Fusion for Efficient Nested Recursive Computations](https://dl.acm.org/doi/abs/10.1145/3564719.3568698)
-
 
 ### Functional collection programming with semi-ring dictionaries
 https://dl.acm.org/doi/abs/10.1145/3527333
@@ -132,24 +132,24 @@ SDQL can be used as an IR for data analysis.
 - SDQL is already statically typed.
 - It reminds me of [another LA language paper](https://drops.dagstuhl.de/opus/volltexte/2019/10817/pdf/LIPIcs-ECOOP-2019-25.pdf).
 - It has some optimizations for nested dictionaries. But they are specified for SQL-like operations(e.g., join, aggregate).
-- This paper focuses on a DSL and is not general enough.
-If we don't plan to build a DB/LA DSL in MLscript, this paper may not be as helpful as the next one.
 
-### Indexed Streams: A Formal Intermediate Representation for sFused Contraction Programs
+### Indexed Streams: A Formal Intermediate Representation for Fused Contraction Programs
 https://dl.acm.org/doi/pdf/10.1145/3591268
-
-TODO: Read details in this paper.
 
 #### Gaps
 - Prior compilers that generate fused code are complex and difficult to reason about.
+- The mathematical model(i.e., the K-Relation model) does not directly provide the means for efficient computation.
 
 #### Contributions
 Indexed Streams:
 - It hides details of fusion and sparse data structures beneath a high-level expression language.
+  - An automata that can represent arrays and loops.
+  - Translate K-Relation language into Indexed Streams so that it is easier to apply loop fusion and 
+  hierachical iteration ordering, and it also helps to hide dense/sparse data representation details.
 
 #### Notes
-- See the message on discord.
-- TODO: check [etch](https://github.com/kovach/etch/).
+- Check the K-Relation paper if necessary.
+- Another semi-ring-based model. Maybe we can choose one from semi-ring dictionaries and indexed streams.
 
 ### Efficient Query Processing in Python Using Compilation
 https://dl.acm.org/doi/abs/10.1145/3555041.3589735
@@ -201,5 +201,3 @@ over a large class of collections.
 
 #### Notes
 - TODO: details of deep fusion can be very helpful.
-
-
