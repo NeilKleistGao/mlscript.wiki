@@ -8,5 +8,5 @@
 
 # New-definitions
 
-- [ ] https://github.com/hkust-taco/mlscript/issues/166
-- [ ] https://github.com/hkust-taco/mlscript/issues/173
+- [x] https://github.com/hkust-taco/mlscript/issues/166
+- [x] https://github.com/hkust-taco/mlscript/issues/173
