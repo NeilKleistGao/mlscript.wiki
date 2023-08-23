@@ -185,7 +185,7 @@ can not benefit from global optimizations.
 #### Notes
 - This paper basically is just an application of SDQL.
 - Even though Python is dynamically typed, the framework still has type inference for SDQL.
-- TODO: optimization strategies may be interesting.
+- Optimizations are general data structure specializations and parallelization. Not so Interesting.
 
 ### Deep Fusion for Efficient Nested Recursive Computations
 https://dl.acm.org/doi/abs/10.1145/3564719.3568698
@@ -200,4 +200,8 @@ Deep fusion:
 over a large class of collections.
 
 #### Notes
-- TODO: details of deep fusion can be very helpful.
+- Three-level design:
+  - DPS(Destination-Passing Style) translation
+  - Coarse-Grained Deep Fusion: It removes the destination variables in the nested loops
+  - Fine-Grained Deep Fusion: It removes empty intermediate collections.
+- Good for nested data processing(e.g., JSON)
